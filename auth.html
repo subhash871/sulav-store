@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Signup | Sulav Departmental Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Rotating Logo Section -->
+            <div class="logo-wrapper">
+                <div class="rotating-text-container">
+                    <svg viewBox="0 0 200 200" class="rotating-svg">
+                        <path id="curve" d="M 30,100 A 70,70 0 0,1 170,100" fill="transparent" />
+                        <text width="200">
+                            <textPath xlink:href="#curve" startOffset="50%" text-anchor="middle">
+                                Welcome to Sulav Departmental Store
+                            </textPath>
+                        </text>
+                    </svg>
+                    <div class="inner-logo">
+                        <i class="fa-solid fa-shop"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-section" class="auth-section active">
+                <h2>Login</h2>
+                <p>Welcome back! Please enter your details.</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="login-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <p class="forgot-link"><a href="#" id="to-forgot">Forgot Password?</a></p>
+                    <button type="submit" class="auth-btn">Sign In</button>
+                </form>
+                <p class="auth-footer">Don't have an account? <a href="#" id="to-signup">Sign Up</a></p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-section" class="auth-section">
+                <h2>Create Account</h2>
+                <p>Join us for a better shopping experience.</p>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Full Name</label>
+                        <input type="text" id="signup-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="signup-email" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="signup-password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+                <p class="auth-footer">Already have an account? <a href="#" id="to-login">Login</a></p>
+            </div>
+
+            <!-- Forgot Password Section -->
+            <div id="forgot-password-section" class="auth-section">
+                <h2>Reset Password</h2>
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+                <form id="forgot-password-form">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="forgot-email" placeholder="Enter your email" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Send Reset Link</button>
+                </form>
+                <p class="auth-footer">Remembered your password? <a href="#" id="to-login-from-forgot">Back to Login</a></p>
+            </div>
+
+            <div class="back-to-store">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Sulav Departmental Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Sulav <span>Store</span></h1>
+                </a>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="search-container">
+                <input type="text" id="shop-search" placeholder="Search products..." autocomplete="off">
+                <div id="search-results" class="search-results"></div>
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="nav-wrapper">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="index.html#categories">Categories</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="account-control" id="account-toggle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="cart-control" id="cart-toggle">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container shop-layout">
+        <aside class="shop-sidebar">
+            <h3>Categories</h3>
+            <ul class="filter-list" id="category-filters">
+                <li class="active" data-category="all">All Products</li>
+                <li data-category="Fruits & Veggies">Fruits & Veggies</li>
+                <li data-category="Dairy & Bakery">Dairy & Bakery</li>
+                <li data-category="Beverages">Beverages</li>
+                <li data-category="Household">Household</li>
+                <li data-category="Personal Care">Personal Care</li>
+            </ul>
+        </aside>
+
+        <section class="shop-content">
+            <div class="shop-header">
+                <h2>Our Collection</h2>
+                <p id="product-count-meta">Showing items...</p>
+            </div>
+            
+            <div class="product-grid" id="shop-product-container">
+                <!-- Products injected by shop.js -->
+            </div>
+
+            <div class="pagination" id="pagination-controls">
+                <!-- Pagination buttons injected by shop.js -->
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Basket</h3>
+            <button id="close-cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="cart-total">Rs. 0</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Account Modal -->
+    <div class="account-modal" id="account-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>My Account</h3>
+                <div class="dark-mode-toggle-container">
+                    <span class="dark-mode-label">Dark Mode</span>
+                    <label class="dark-mode-switch">
+                        <input type="checkbox" id="dark-mode-checkbox">
+                        <span class="dark-mode-slider round"></span>
+                    </label>
+                </div>
+                <button id="close-account-modal" aria-label="Close Account">&times;</button>
+            </div>
+            <div class="account-details">
+                <div class="profile-pic-wrapper">
+                    <img id="user-avatar-display" src="https://via.placeholder.com/100" alt="Profile">
+                    <label for="avatar-input" class="upload-icon" title="Change Profile Picture"><i class="fa-solid fa-camera"></i></label>
+                    <input type="file" id="avatar-input" accept="image/*" style="display:none">
+                </div>
+                <p><strong>Name:</strong> <span id="user-name-display">Guest</span></p>
+                <p><strong>Email:</strong> <span id="user-email-display">Not logged in</span></p>
+                <p><strong>Member Since:</strong> <span id="user-join-date">---</span></p>
+                <p><strong>Total Orders:</strong> <span id="user-orders-count">0</span></p>
+                <ul class="account-menu">
+                    <li id="admin-menu-link" style="display: none;"><a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateSettings()"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateAccountInfo()"><i class="fa-solid fa-user-pen"></i> Account Information</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateAddressBook()"><i class="fa-solid fa-address-book"></i> Address Book</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Messages')"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Language')"><i class="fa-solid fa-globe"></i> Language</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateSecurity()"><i class="fa-solid fa-shield-halved"></i> Account Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Policies')"><i class="fa-solid fa-file-shield"></i> Policies</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Help')"><i class="fa-solid fa-circle-info"></i> Help</a></li>
+                    <li><a href="javascript:void(0)" onclick="provideFeedback()"><i class="fa-solid fa-comment-dots"></i> Feedback</a></li>
+                </ul>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal (Reused) -->
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Complete Your Order</h3>
+                <button id="close-checkout-modal" aria-label="Close Checkout">&times;</button>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="cust-name-shop">Full Name</label>
+                    <input type="text" id="cust-name-shop" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="cust-address-shop">Delivery Address</label>
+                    <textarea id="cust-address-shop" required placeholder="Your full address"></textarea>
+                </div>
+                <button type="submit" class="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-bottom">
+        <p>&copy; 2024 Sulav Departmental Store. All rights reserved.</p>
+    </footer>
+
+    <script src="shop.js" defer></script>
+</body>
+</html>

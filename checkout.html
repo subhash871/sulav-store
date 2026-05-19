@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sulav Departmental Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1>Sulav <span>Store</span></h1>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container checkout-page-container">
+        <div class="checkout-grid">
+            <div class="checkout-form-section">
+                <h2>Checkout Details</h2>
+                <form id="final-checkout-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="Enter your full name">
+                        <small class="error-msg" id="name-error"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Nepal)</label>
+                        <input type="tel" id="phone" placeholder="98XXXXXXXX">
+                        <small class="error-msg" id="phone-error"></small>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" placeholder="Street name, Area, City"></textarea>
+                        <small class="error-msg" id="address-error"></small>
+                    </div>
+                    <div class="payment-methods">
+                        <h3>Payment Method</h3>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Cash on Delivery" checked>
+                            <span>Cash on Delivery</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="eSewa">
+                            <span>eSewa</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Khalti">
+                            <span>Khalti</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="place-order-btn" style="margin-top: 20px;">Place Order</button>
+                </form>
+            </div>
+            <div class="order-summary-box">
+                <h3>Order Summary</h3>
+                <div id="summary-items"></div>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                <div class="total-row" style="font-size: 1.2rem; font-weight: bold;">
+                    <span>Total Amount:</span>
+                    <span id="summary-total">Rs. 0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-bottom">
+        <p>&copy; 2024 Sulav Departmental Store. All rights reserved.</p>
+    </footer>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

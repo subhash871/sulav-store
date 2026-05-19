@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Sulav Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-body">
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar">
+            <div class="admin-logo">
+                <h2>Sulav <span>Admin</span></h2>
+            </div>
+            <ul class="admin-nav">
+                <li class="active" data-view="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+                <li data-view="products"><i class="fa-solid fa-box"></i> Products</li>
+                <li data-view="categories"><i class="fa-solid fa-list"></i> Categories</li>
+                <li data-view="slides"><i class="fa-solid fa-images"></i> Hero Slides</li>
+                <li data-view="users"><i class="fa-solid fa-users-gear"></i> Users</li> <!-- New Nav Item -->
+                <li data-view="orders"><i class="fa-solid fa-cart-shopping"></i> Orders</li>
+                <li><a href="index.html" style="color: inherit; text-decoration: none;"><i class="fa-solid fa-house"></i> View Store</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h2 id="view-title">Dashboard</h2>
+                <div class="admin-user">
+                    <span>Welcome, Admin</span>
+                    <i class="fa-solid fa-circle-user"></i>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="admin-section active">
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Total Sales</h3><p>Rs. 1,25,000</p></div>
+                    <div class="stat-card"><h3>Orders</h3><p>45</p></div>
+                    <div class="stat-card"><h3>Products</h3><p id="total-prod-count">0</p></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Products View -->
+            <section id="products-view" class="admin-section">
+                <div class="view-header">
+                    <button class="cta-btn" id="add-product-btn"><i class="fa-solid fa-plus"></i> Add Product</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Categories View -->
+            <section id="categories-view" class="admin-section">
+                <div class="view-header">
+                    <button class="cta-btn" id="add-category-btn"><i class="fa-solid fa-plus"></i> Add Category</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Icon/Image</th>
+                            <th>Name</th>
+                            <th>Class/URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-category-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Hero Slides View -->
+            <section id="slides-view" class="admin-section">
+                <div class="view-header">
+                    <button class="cta-btn" id="add-slide-btn"><i class="fa-solid fa-plus"></i> Add Hero Slide</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Slide Title</th>
+                            <th>Image URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-slide-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Orders View -->
+            <section id="orders-view" class="admin-section">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-order-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Users View (New Section) -->
+            <section id="users-view" class="admin-section">
+                <h3>Manage Users</h3>
+                <p style="margin-top: 15px; padding: 15px; background: #fff3cd; border: 1px solid #ffeeba; border-radius: 8px; color: #856404;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> User management (listing and modifying other users) requires a Supabase Service Role Key, which should **never** be exposed directly in client-side code.
+                    To implement this securely, you would typically use a Supabase Edge Function or a custom backend API that handles user operations with the Service Role Key.
+                    This section is currently a placeholder.
+                </p>
+                <table class="admin-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Full Name</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-user-list">
+                        <tr><td colspan="5" style="text-align:center; padding:20px;">User data cannot be fetched directly from client-side for security reasons.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="admin-modal" id="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Product</h3>
+                <button id="close-admin-modal">&times;</button>
+            </div>
+            <form id="admin-product-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="admin-p-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="admin-p-cat">
+                        <option value="Fruits & Veggies">Fruits & Veggies</option>
+                        <option value="Dairy & Bakery">Dairy & Bakery</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Household">Household</option>
+                        <option value="Personal Care">Personal Care</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (Rs.)</label>
+                        <input type="number" id="admin-p-price" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Discount (%)</label>
+                        <input type="number" id="admin-p-discount" value="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <input type="file" id="admin-p-img" accept="image/*">
+                    <div id="img-preview-container">
+                        <img id="img-preview" src="" style="display:none; width: 100px; margin-top:10px;">
+                    </div>
+                </div>
+                <button type="submit" class="place-order-btn">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="admin-modal" id="category-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="category-modal-title">Add New Category</h3>
+                <button id="close-category-modal">&times;</button>
+            </div>
+            <form id="admin-category-form">
+                <input type="hidden" id="edit-category-id">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="admin-c-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Icon Class (FontAwesome) OR Image URL</label>
+                    <input type="text" id="admin-c-icon" placeholder="e.g., fa-carrot or https://example.com/image.png">
+                    <small style="color:#777; font-size:0.85rem;">Use FontAwesome classes (e.g., `fa-solid fa-carrot`) or a direct image URL.</small>
+                </div>
+                <button type="submit" class="place-order-btn">Save Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Slide Modal -->
+    <div class="admin-modal" id="slide-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="slide-modal-title">Add New Hero Slide</h3>
+                <button id="close-slide-modal">&times;</button>
+            </div>
+            <form id="admin-slide-form">
+                <input type="hidden" id="edit-slide-id">
+                <div class="form-group">
+                    <label>Slide Title</label>
+                    <input type="text" id="admin-s-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="admin-s-url" required placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="place-order-btn">Save Slide</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

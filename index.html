@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sulav Departmental Store - Your trusted online shop for fresh groceries, household essentials, and daily needs in Kathmandu, Nepal. Quality guaranteed.">
+    <meta name="keywords" content="Sulav Store, Online Grocery Nepal, Departmental Store Kathmandu, Fresh Vegetables, E-commerce Nepal">
+    <meta name="author" content="Sulav Departmental Store">
+    <link rel="canonical" href="https://www.sulavstore.com.np/">
+    <title>Sulav Departmental Store | Quality & Convenience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container navbar">
+            <div class="logo">
+                <h1>Sulav <span>Departmental Store</span></h1>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <div class="search-container">
+                <input type="text" id="product-search" placeholder="Search for groceries, essentials..." autocomplete="off">
+                <div id="search-results" class="search-results"></div>
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="nav-wrapper">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="shop.html#offers">Offers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="refresh-control" id="refresh-page" title="Refresh Content">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <div class="account-control" id="account-toggle">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="cart-control" id="cart-toggle">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-slider-section" id="home">
+        <div class="slider-track" id="hero-slider-track">
+            <!-- Slides injected from Supabase -->
+        </div>
+        <div class="slider-dots" id="slider-dots">
+            <!-- Dots injected from Supabase -->
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Featured Categories -->
+        <section id="categories" class="categories-section">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <!-- Categories injected by JS from Supabase -->
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="products" class="products-section">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid" id="product-container">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+
+        <!-- Flash Sale Section -->
+        <section id="flash-sale" class="flash-sale-section">
+            <div class="flash-sale-header">
+                <div class="flash-title-group">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 5px;">Flash Sale</h2>
+                    <p class="limited-tag">Limited time & stock</p>
+                </div>
+                <div class="flash-timer" id="flash-timer">Ends in: 00:00:00</div>
+            </div>
+            <div class="product-grid" id="flash-sale-container">
+                <!-- Flash sale products injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Basket</h3>
+            <button id="close-cart" aria-label="Close Cart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cart-items">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Subtotal:</span>
+                <span id="cart-total">Rs. 0</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Product Detail Modal -->
+    <div class="product-detail-modal" id="product-detail-modal">
+        <div class="pd-content">
+            <span id="close-pd">&times;</span>
+            <div class="pd-layout">
+                <div class="pd-img-section">
+                    <img id="pd-img" src="" alt="">
+                </div>
+                <div class="pd-info-section">
+                    <div class="pd-header">
+                        <h2 id="pd-title">Product Name</h2>
+                        <p class="price" id="pd-price">Rs. 0</p>
+                    </div>
+                    <div class="pd-tabs-nav">
+                        <button class="tab-link active" data-tab="overview">Overview</button>
+                        <button class="tab-link" data-tab="details">Details</button>
+                        <button class="tab-link" data-tab="ratings">Ratings</button>
+                        <button class="tab-link" data-tab="recommendation">Recommendations</button>
+                        <button class="tab-link" data-tab="chat">Chat</button>
+                    </div>
+                    <div class="pd-tabs-content">
+                        <div class="tab-pane active" id="overview-pane"></div>
+                        <div class="tab-pane" id="details-pane"></div>
+                        <div class="tab-pane" id="ratings-pane"></div>
+                        <div class="tab-pane" id="recommendation-pane"></div>
+                        <div class="tab-pane" id="chat-pane">
+                            <div class="chat-container">
+                                <div class="chat-msgs" id="chat-msgs"></div>
+                                <div class="chat-input-row">
+                                    <input type="text" id="pd-chat-input" placeholder="Ask about this product...">
+                                    <button id="pd-chat-send">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="account-modal" id="account-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>My Account</h3>
+                <div class="dark-mode-toggle-container">
+                    <span class="dark-mode-label">Dark Mode</span>
+                    <label class="dark-mode-switch">
+                        <input type="checkbox" id="dark-mode-checkbox">
+                        <span class="dark-mode-slider round"></span>
+                    </label>
+                </div>
+                <button id="close-account-modal" aria-label="Close Account">&times;</button>
+            </div>
+            <div class="account-details">
+                <div id="user-profile-header">
+                    <div class="profile-pic-wrapper">
+                        <img id="user-avatar-display" src="https://via.placeholder.com/100" alt="Profile">
+                        <label for="avatar-input" class="upload-icon" title="Change Profile Picture"><i class="fa-solid fa-camera"></i></label>
+                        <input type="file" id="avatar-input" accept="image/*" style="display:none">
+                    </div>
+                    <div class="user-meta">
+                        <h4 id="user-name-display">Guest</h4>
+                        <p id="user-email-display">Not logged in</p>
+                    </div>
+                </div>
+                <div class="account-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="user-orders-count">0</span>
+                        <span class="stat-label">Orders</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="user-join-date">---</span>
+                        <span class="stat-label">Joined</span>
+                    </div>
+                </div>
+                <ul class="account-menu">
+                    <li id="admin-menu-link" style="display: none;"><a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateSettings()"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateAccountInfo()"><i class="fa-solid fa-user-pen"></i> Account Information</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateAddressBook()"><i class="fa-solid fa-address-book"></i> Address Book</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleMessagesFromAccount()"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Language')"><i class="fa-solid fa-globe"></i> Language</a></li>
+                    <li><a href="javascript:void(0)" onclick="updateSecurity()"><i class="fa-solid fa-shield-halved"></i> Account Security</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Policies')"><i class="fa-solid fa-file-shield"></i> Policies</a></li>
+                    <li><a href="javascript:void(0)" onclick="featureComingSoon('Help')"><i class="fa-solid fa-circle-info"></i> Help</a></li>
+                    <li><a href="javascript:void(0)" onclick="provideFeedback()"><i class="fa-solid fa-comment-dots"></i> Feedback</a></li>
+                </ul>
+                <button class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>Sulav Store</h3>
+                <p>Your one-stop shop for quality groceries and daily essentials. Freshness guaranteed.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Lakeside, Pokhara, Nepal</p>
+                <p><i class="fa-solid fa-phone"></i> +977-9826442671</p>
+                <p><i class="fa-solid fa-envelope"></i> info@sulavstore.com.np</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sulav Departmental Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
